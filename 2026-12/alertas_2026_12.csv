@@ -1,0 +1,4 @@
+﻿ubigeo,distrito,provincia,probabilidad,nivel_modelo,nivel_final,focos_48h,factores,motivos_alerta
+210403,Huacullani,Chucuito,0.061,Medio,Alto,0,3 foco(s) en distritos vecinos el mes pasado | Alta cobertura de pastizales (100% del distrito),Pronóstico: aire seco y viento fuerte en los próximos 3 días
+210505,Conduriri,El Collao,0.058,Medio,Alto,0,Alta cobertura de pastizales (100% del distrito),Pronóstico: aire seco y viento fuerte en los próximos 3 días
+210504,Santa Rosa,El Collao,0.055,Medio,Alto,0,Temperatura máxima 1.2 °C sobre lo normal | Alta cobertura de pastizales (100% del distrito),Pronóstico: aire seco y viento fuerte en los próximos 3 días
