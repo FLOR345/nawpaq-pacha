@@ -56,3 +56,14 @@ def test_imputacion_no_usa_meses_posteriores(tmp_path):
     assert a[2] == 0.2                    # último valor anterior, no la media con 0.9
     assert a[4] == 0.9
     assert out[out.ubigeo == "b"].ndvi.tolist()[1] == 0.5   # no cruza distritos
+
+
+def test_anapia_se_reporta_sin_pronostico():
+    import json
+    import config as C
+    import predecir as P
+    gj = json.loads(C.GEOJSON_DISTRITOS.read_text(encoding="utf-8"))
+    todos = {f["properties"]["ubigeo"] for f in gj["features"]}
+    sin = P.distritos_sin_pronostico(gj, todos - {"211302"})
+    assert [x["ubigeo"] for x in sin] == ["211302"]
+    assert "vecinos" in sin[0]["motivo"]

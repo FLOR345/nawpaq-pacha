@@ -27,6 +27,26 @@ MESES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
+
+def distritos_sin_pronostico(gj, con_pronostico):
+    """Distritos del mapa que el modelo no puede pronosticar y por qué.
+
+    Hoy es el caso de Anapia, isla del lago Titicaca sin límite con otros distritos:
+    sus variables de fuego en distritos vecinos no existen. El panel los muestra en
+    gris con este motivo, en vez de omitirlos sin explicación.
+    """
+    import preparar_datos as PD
+    vec = PD.vecinos()
+    salida = []
+    for f in gj["features"]:
+        u = f["properties"]["ubigeo"]
+        if u in con_pronostico:
+            continue
+        motivo = ("no tiene distritos vecinos (isla), así que faltan las variables de fuego vecino"
+                  if not vec.get(u) else "faltan datos obligatorios para este distrito")
+        salida.append({"ubigeo": u, "distrito": f["properties"].get("distrito", u), "motivo": motivo})
+    return salida
+
 def leer_csv(nombre, **kw):
     ruta = C.DATA_RAW / nombre
     return pd.read_csv(ruta, dtype={"ubigeo": str}, **kw) if ruta.exists() else None
@@ -151,6 +171,9 @@ def predecir():
         if (C.DATA_RAW / "fuentes.json").exists() else {}
 
     evaluacion = json.loads((C.SALIDAS / "evaluacion_modelo.json").read_text(encoding="utf-8"))
+    sin_pronostico = distritos_sin_pronostico(gj, set(pron.ubigeo))
+    for x in sin_pronostico:
+        print(f"[aviso] {x['distrito']} ({x['ubigeo']}) no se pronostica: {x['motivo']}")
     datos = {
         "generado": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "mes_pronostico": f"{MESES[mes]} {anio}",
@@ -161,6 +184,7 @@ def predecir():
         "nivel_qu": A.NIVEL_QU, "nivel_en": A.NIVEL_EN, "recomendaciones": A.RECOMENDACIONES,
         "titulo": A.TITULO, "aviso": A.AVISO,
         "distritos": pron.to_dict("records"),
+        "sin_pronostico": sin_pronostico,
         "historial": {"etiquetas": etiquetas, "series": serie},
         "evaluacion": evaluacion,
         "capas": {

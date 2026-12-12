@@ -7,7 +7,7 @@ Si cambias de zona piloto o agregas variables, este es el primer archivo que se 
 import os
 from pathlib import Path
 
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 
 # --- Rutas -------------------------------------------------------------------
 RAIZ = Path(__file__).resolve().parent.parent
