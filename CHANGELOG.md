@@ -6,6 +6,16 @@
 - Textos en quechua validados con cinco hablantes nativos (sin aviso de borrador) e inglés como
   tercer idioma de las alertas.
 
+## v0.3.2 (2026-12-12)
+Segunda revisión del artículo; el modelo por defecto y sus resultados no cambian (AUC 0,842).
+- `src/analisis_revision2.py`: calibración por año de prueba, umbral de alerta elegido de forma
+  prospectiva, aporte de bloques de variables (historia de fuego vs. variables ambientales),
+  sensibilidad al NDVI disponible el día de emisión (t − 2) y a los parámetros del random forest.
+- `src/analisis_revision.py`: bootstrap por celdas de NASA POWER.
+- Imputación de meses sin dato solo con valores anteriores (sin usar meses posteriores).
+- Distritos sin pronóstico (Anapia, isla sin vecinos): se informan con su motivo en
+  `datos_riesgo.js` y en el mapa, en vez de omitirse.
+
 ## v0.3.1 (2026-11-25) · DOI [10.5281/zenodo.24544185](https://doi.org/10.5281/zenodo.24544185)
 Revisión del artículo; el modelo y sus resultados no cambian.
 - Intervalos de confianza por bootstrap **por bloques de distrito** (antes, distrito-meses sueltos).
