@@ -735,7 +735,7 @@ const estilo=f=>{const d=byU[f.properties.ubigeo];const vis=d&&enZona(d);
           fillColor:d?hex(d.nivel_final):'#888',fillOpacity:vis?.74:.12,opacity:vis?1:.35}};
 const capaDist=L.geoJSON(D.geojson,{style:estilo,onEachFeature:(f,l)=>{
   const d=byU[f.properties.ubigeo];
-  l.bindTooltip(()=>{const x=byU[f.properties.ubigeo];return x?`<b>${esc(x.distrito)}</b><br>${x.nivel_final}${x.nivel_final!==x.nivel?` (modelo: ${x.nivel})`:''} · ${pct(x.probabilidad)}`:esc(f.properties.distrito)},{className:'dist',sticky:true});
+  l.bindTooltip(()=>{const x=byU[f.properties.ubigeo];if(x) return `<b>${esc(x.distrito)}</b><br>${x.nivel_final}${x.nivel_final!==x.nivel?` (modelo: ${x.nivel})`:''} · ${pct(x.probabilidad)}`;const sp=(D.sin_pronostico||[]).find(s=>s.ubigeo===f.properties.ubigeo);return `<b>${esc(f.properties.distrito)}</b><br>Sin pronóstico${sp?`: ${esc(sp.motivo)}`:''}`},{className:'dist',sticky:true});
   l.on('click',()=>{if(d)seleccionar(d.ubigeo,false)});
   l.on('tooltipopen',()=>{if(f.properties.ubigeo===sel)l.closeTooltip()});
 }}).addTo(map);
